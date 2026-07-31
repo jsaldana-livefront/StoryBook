@@ -4,7 +4,7 @@ import storybook.StoryGroup
 import storybook.loadDesignReference
 
 val storyRegistry: List<StoryGroup> = listOf(
-    StoryGroup("Button", buttonStories(), designReference = loadDesignReference("button")),
-    StoryGroup("Card", cardStories(), designReference = loadDesignReference("card")),
-    StoryGroup("TextField", textFieldStories(), designReference = loadDesignReference("textfield")),
+    StoryGroup("Button", buttonStories(), designReference = loadDesignReference("components")),
+    StoryGroup("Card", cardStories(), designReference = loadDesignReference("components")),
+    StoryGroup("Tab", tabStories(), designReference = loadDesignReference("components")),
 )

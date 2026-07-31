@@ -76,12 +76,18 @@ fun StorybookApp(storyGroups: List<StoryGroup>) {
                     story = currentStory,
                     controlValues = controlValues,
                     isDarkTheme = isDarkTheme,
-                    designReference = currentGroup?.designReference,
                     modifier = Modifier.weight(1f),
                 )
 
-                if (currentStory != null && controlValues != null && currentStory.controls.isNotEmpty()) {
-                    ControlsPanel(story = currentStory, controlValues = controlValues)
+                val designReference = currentGroup?.designReference
+                if (currentStory != null && controlValues != null &&
+                    (currentStory.controls.isNotEmpty() || designReference != null)
+                ) {
+                    ControlsPanel(
+                        story = currentStory,
+                        controlValues = controlValues,
+                        designReference = designReference,
+                    )
                 }
             }
         }

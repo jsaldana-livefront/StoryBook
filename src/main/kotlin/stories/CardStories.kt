@@ -1,34 +1,60 @@
 package stories
 
-import storybook.SliderControl
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.AccountBalanceWallet
+import storybook.ChoiceControl
 import storybook.Story
 import storybook.TextControl
-import stories.components.SampleCard
+import stories.components.AppCard
+import stories.components.CardVariant
 
 fun cardStories(): List<Story> {
-    val titleControl = TextControl(label = "Title", default = "Card title")
-    val bodyControl = TextControl(label = "Body", default = "Some supporting card content goes here.")
-    val elevationControl = SliderControl(label = "Elevation", default = 2f, range = 0f..16f)
+    val variantControl = ChoiceControl(
+        label = "Variant",
+        default = CardVariant.Icon,
+        options = CardVariant.entries,
+    )
+    val labelControl = TextControl(label = "Label", default = "Account and Card")
 
     return listOf(
         Story(
             name = "Playground",
-            controls = listOf(titleControl, bodyControl, elevationControl),
+            controls = listOf(variantControl, labelControl),
             content = { values ->
-                SampleCard(
-                    title = values[titleControl],
-                    body = values[bodyControl],
-                    elevation = values[elevationControl],
+                AppCard(
+                    variant = values[variantControl],
+                    label = values[labelControl],
                 )
             },
         ),
         Story(
-            name = "Basic",
-            content = { SampleCard(title = "Basic card", body = "A simple card with default elevation.") },
+            name = "Add",
+            content = { AppCard(variant = CardVariant.Add) },
         ),
         Story(
-            name = "Elevated",
-            content = { SampleCard(title = "Elevated card", body = "A card with higher elevation.", elevation = 12f) },
+            name = "Avatar",
+            content = { AppCard(variant = CardVariant.Avatar, label = "Amanda") },
+        ),
+        Story(
+            name = "Icon",
+            content = {
+                AppCard(
+                    variant = CardVariant.Icon,
+                    label = "Account and Card",
+                    icon = Icons.Filled.AccountBalanceWallet,
+                )
+            },
+        ),
+        Story(
+            name = "Primary",
+            content = {
+                AppCard(
+                    variant = CardVariant.Primary,
+                    label = "Transfer via card number",
+                    icon = Icons.Filled.AccountBalance,
+                )
+            },
         ),
     )
 }
