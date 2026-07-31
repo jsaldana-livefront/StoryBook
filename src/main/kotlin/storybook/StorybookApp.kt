@@ -62,6 +62,7 @@ fun StorybookApp(storyGroups: List<StoryGroup>) {
                 )
 
                 val currentStory = selectedStory
+                val currentGroup = storyGroups.firstOrNull { group -> group.stories.contains(currentStory) }
                 val controlValues = currentStory?.let { story ->
                     val stateMap = remember(story) {
                         mutableStateMapOf<Control<*>, Any?>().apply {
@@ -75,6 +76,7 @@ fun StorybookApp(storyGroups: List<StoryGroup>) {
                     story = currentStory,
                     controlValues = controlValues,
                     isDarkTheme = isDarkTheme,
+                    designReference = currentGroup?.designReference,
                     modifier = Modifier.weight(1f),
                 )
 

@@ -11,4 +11,5 @@ data class Story(
 data class StoryGroup(
     val name: String,
     val stories: List<Story>,
+    val designReference: DesignReference? = null,
 )
