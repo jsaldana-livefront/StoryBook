@@ -1,60 +1,34 @@
 package stories
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.AccountBalanceWallet
 import storybook.ChoiceControl
 import storybook.Story
 import storybook.TextControl
-import stories.components.AppCard
+import stories.components.CardShowcase
 import stories.components.CardVariant
 
 fun cardStories(): List<Story> {
     val variantControl = ChoiceControl(
         label = "Variant",
-        default = CardVariant.Icon,
+        default = CardVariant.Elevated,
         options = CardVariant.entries,
     )
-    val labelControl = TextControl(label = "Label", default = "Account and Card")
+    val titleControl = TextControl(label = "Title", default = "Card title")
+    val bodyControl = TextControl(label = "Body", default = "Supporting text for this card.")
 
     return listOf(
         Story(
             name = "Playground",
-            controls = listOf(variantControl, labelControl),
+            controls = listOf(variantControl, titleControl, bodyControl),
             content = { values ->
-                AppCard(
+                CardShowcase(
                     variant = values[variantControl],
-                    label = values[labelControl],
+                    title = values[titleControl],
+                    body = values[bodyControl],
                 )
             },
         ),
-        Story(
-            name = "Add",
-            content = { AppCard(variant = CardVariant.Add) },
-        ),
-        Story(
-            name = "Avatar",
-            content = { AppCard(variant = CardVariant.Avatar, label = "Amanda") },
-        ),
-        Story(
-            name = "Icon",
-            content = {
-                AppCard(
-                    variant = CardVariant.Icon,
-                    label = "Account and Card",
-                    icon = Icons.Filled.AccountBalanceWallet,
-                )
-            },
-        ),
-        Story(
-            name = "Primary",
-            content = {
-                AppCard(
-                    variant = CardVariant.Primary,
-                    label = "Transfer via card number",
-                    icon = Icons.Filled.AccountBalance,
-                )
-            },
-        ),
+        Story(name = "Elevated", content = { CardShowcase(variant = CardVariant.Elevated) }),
+        Story(name = "Filled", content = { CardShowcase(variant = CardVariant.Filled) }),
+        Story(name = "Outlined", content = { CardShowcase(variant = CardVariant.Outlined) }),
     )
 }

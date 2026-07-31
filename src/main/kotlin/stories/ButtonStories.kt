@@ -4,11 +4,11 @@ import storybook.BooleanControl
 import storybook.ChoiceControl
 import storybook.Story
 import storybook.TextControl
-import stories.components.AppButton
+import stories.components.ButtonShowcase
 import stories.components.ButtonVariant
 
 fun buttonStories(): List<Story> {
-    val textControl = TextControl(label = "Text", default = "Sign in")
+    val textControl = TextControl(label = "Text", default = "Button")
     val enabledControl = BooleanControl(label = "Enabled", default = true)
     val variantControl = ChoiceControl(
         label = "Variant",
@@ -21,40 +21,21 @@ fun buttonStories(): List<Story> {
             name = "Playground",
             controls = listOf(textControl, enabledControl, variantControl),
             content = { values ->
-                AppButton(
+                ButtonShowcase(
                     text = values[textControl],
                     enabled = values[enabledControl],
                     variant = values[variantControl],
                 )
             },
         ),
+        Story(name = "Filled", content = { ButtonShowcase(text = "Filled", variant = ButtonVariant.Filled) }),
+        Story(name = "Elevated", content = { ButtonShowcase(text = "Elevated", variant = ButtonVariant.Elevated) }),
         Story(
-            name = "Filled",
-            content = { AppButton(text = "Sign in", variant = ButtonVariant.Filled) },
+            name = "Filled tonal",
+            content = { ButtonShowcase(text = "Filled tonal", variant = ButtonVariant.FilledTonal) },
         ),
-        Story(
-            name = "Filled disabled",
-            content = { AppButton(text = "Sign in", enabled = false, variant = ButtonVariant.Filled) },
-        ),
-        Story(
-            name = "Text",
-            content = { AppButton(text = "Button", variant = ButtonVariant.Text) },
-        ),
-        Story(
-            name = "Text disabled",
-            content = { AppButton(text = "Button", enabled = false, variant = ButtonVariant.Text) },
-        ),
-        Story(
-            name = "Icon",
-            content = { AppButton(variant = ButtonVariant.Icon) },
-        ),
-        Story(
-            name = "Icon disabled",
-            content = { AppButton(enabled = false, variant = ButtonVariant.Icon) },
-        ),
-        Story(
-            name = "Link",
-            content = { AppButton(text = "Link", variant = ButtonVariant.Link) },
-        ),
+        Story(name = "Outlined", content = { ButtonShowcase(text = "Outlined", variant = ButtonVariant.Outlined) }),
+        Story(name = "Text", content = { ButtonShowcase(text = "Text", variant = ButtonVariant.Text) }),
+        Story(name = "Disabled", content = { ButtonShowcase(text = "Disabled", enabled = false) }),
     )
 }
